@@ -1,6 +1,6 @@
 /* Chaotic Good Guild alignment test, Version 1.
    Scoring happens in the visitor's browser. If the visitor leaves the box checked, their answers and result are sent
-   anonymously to netlify/functions/stats.mjs when they finish; nothing else is sent.
+   anonymously to /api/stats (worker/index.js) when they finish; nothing else is sent.
    The only thing kept is the final result, in this browser's own storage,
    so the Guild Hall can offer to carry it into a profile later. */
 
@@ -112,7 +112,7 @@ if (typeof module !== "undefined") module.exports = CGGScore;
     document.dispatchEvent(new Event("cgg:alignment"));
   }
   // Anonymous answers for improving the test: the answers, the result, the test version and the month. No name,
-  // no email. They go through the site's own relay (netlify/functions/stats.mjs), so the visitor's address isn't kept.
+  // no email. They go to the site's own server (/api/stats, worker/index.js), which keeps no IP addresses.
   const optIn = $("atShareData"), ageSel = $("atAge"), ADULT = ["18-24", "25-34", "35-44", "45-54", "55-plus"];
   try { if (localStorage.getItem("cgg.sharedata") === "no") optIn.checked = false; } catch (e) {}
   // A neutral age question. Under 18 or "rather not say": nothing is collected, and the Guild's signup steps aside.
@@ -130,7 +130,7 @@ if (typeof module !== "undefined") module.exports = CGGScore;
     if (!optIn.checked || !ADULT.includes(ageSel.value) || !CGGScore.attentive(DATA, answers)) return;
     const body = JSON.stringify({ version: DATA.version, age: ageSel.value, result: r.slug, x: +r.x.toFixed(3), y: +r.y.toFixed(3),
                                   answers: answers.filter((a, i) => ITEMS[i].axis !== "check").map(a => (typeof a === "number" ? a : "")) });
-    fetch("/.netlify/functions/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+    fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
   }
   function start() {
     if (!ageSel.value) { ageSel.focus(); $("atAgeAsk").classList.add("at-nudge"); return; }

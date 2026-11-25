@@ -187,6 +187,17 @@ def build_app():
         ],
     }
     B.write("manifest.webmanifest", json.dumps(manifest, indent=2))
+    # Cloudflare reads this file for response headers (it isn't served as a page)
+    B.write("_headers", """/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+""")
 
     # what to keep on the device
     pages, cards, other, h = [], [], [], hashlib.sha256()
@@ -194,7 +205,7 @@ def build_app():
         for f in sorted(files):
             full = os.path.join(root, f)
             rel = "/" + os.path.relpath(full, B.SITE).replace(os.sep, "/")
-            if rel in ("/sw.js",):
+            if rel in ("/sw.js", "/_headers"):
                 continue
             with open(full, "rb") as fh:
                 h.update(rel.encode()); h.update(fh.read())
@@ -249,7 +260,7 @@ self.addEventListener("fetch", ev => {
   const req = ev.request, url = new URL(req.url);
   if (req.method !== "GET") return;
   if (url.origin === location.origin) {
-    if (url.pathname.startsWith("/.netlify/")) return;
+    if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/.netlify/")) return;
     if (req.mode === "navigate") return ev.respondWith(page(req, url));
     if (url.pathname.startsWith("/tarot/cards/")) return ev.respondWith(cacheFirst(req, CARDBOX));
     return ev.respondWith(networkFirst(req, STATIC));

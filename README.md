@@ -6,7 +6,9 @@ The website at [www.chaoticgoodguild.com](https://www.chaoticgoodguild.com): an 
 
 | Folder | What's in it |
 |---|---|
-| `site/` | The finished website that Netlify publishes. Generated, so don't edit it by hand. |
+| `site/` | The finished website that Cloudflare publishes. Generated, so don't edit it by hand. |
+| `worker/` | The Guild's small server on Cloudflare: signups (to the Guild's database and Kit), anonymous test answers, downloads |
+| `wrangler.jsonc` | Cloudflare settings: the site folder, the server, the database |
 | `src/places.json` | Every room: its web address, title, popup text, sparkle marker, and the part of the village shown on its page. |
 | `src/site.css` | Shared look for every page (colors, fonts, layout). |
 | `src/logo.b64`, `src/star.b64` | The Guild logo and its star (PNG images stored as text). |
@@ -48,7 +50,7 @@ The website at [www.chaoticgoodguild.com](https://www.chaoticgoodguild.com): an 
 
 1. Edit the files in `src/` or `tools/`.
 2. Run `python3 tools/build.py` (and `node tools/test_alignment.js` if you changed the test) (and `python3 tools/share_images.py` if the artwork changed).
-3. Commit and push. Netlify publishes the new version within a minute or two.
+3. Commit and push. Cloudflare (Workers Builds) publishes the new version within a minute or two.
 
 ## The Guild app
 
@@ -57,3 +59,16 @@ The website installs as an app on phones and computers (no app store). `tools/ap
 offline; inside the installed app the whole village and all 78 cards are saved), `/today/`, `/journal/` and `/offline/`.
 Words are in `src/app.json`. `src/app.js` runs on every page: the journal, the "Keep this in your journal" buttons and the
 "Bring the Guild home" install help in the footer.
+
+## Hosting (Cloudflare Workers)
+
+The site is served by Cloudflare Workers with static assets: Cloudflare serves `site/` as is, and `worker/index.js`
+answers only `/api/*`. Each push to `main` deploys (Workers Builds runs `npx wrangler deploy`; there's no build step).
+
+- **Database (D1, "guild")**: `signups` and `answers` tables, created automatically on first use.
+- **Secrets** (Worker → Settings → Variables and secrets): `KIT_API_KEY`, `KIT_FORM_ID`, `ADMIN_KEY`.
+- **Downloads**: `/api/admin/signups.csv?key=ADMIN_KEY` and `/api/admin/stats.csv?key=ADMIN_KEY`.
+- **Headers**: `site/_headers` (written by the build).
+- Tests: `node tools/test_worker.mjs`.
+
+`netlify.toml` and `netlify/` are left from the old host and can be deleted once Netlify is closed.

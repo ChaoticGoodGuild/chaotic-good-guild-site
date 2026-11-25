@@ -63,7 +63,7 @@ def site_tags():
 
 
 def signup(source, title="Join the Guild", line="Leave your name at the Guild's door, and Reynard will write.", alignment="", more=True):
-    """The Join the Guild form. Netlify Forms keeps the signups (Netlify dashboard, Forms)."""
+    """The Join the Guild form. worker/index.js keeps the signups in the Guild's database and passes them to Kit."""
     opts = '<option value="">Not sure yet</option>' + "".join(f'<option value="{s}">{n}</option>' for s, n in ALIGNMENTS
                                                                if not s.endswith("-evil"))
     uid = source.replace("/", "-")
@@ -73,8 +73,7 @@ def signup(source, title="Join the Guild", line="Leave your name at the Guild's 
  <div class="cj-open">
   <h2 class="cj-h" id="cj-{uid}">{e(title)}</h2>
   <p class="cj-line">{e(line)}{" Now and then: new tales from the Stump, festivals on the wheel, and first word when the Guild Hall opens and the deck goes to print." if more else ""}</p>
-  <form class="cgg-join" name="guild-signup" method="POST" action="/join/thanks/" data-netlify="true" netlify-honeypot="bot-field"{f' data-alignment="{alignment}"' if alignment else ""}>
-    <input type="hidden" name="form-name" value="guild-signup">
+  <form class="cgg-join" name="guild-signup" method="POST" action="/api/signup"{f' data-alignment="{alignment}"' if alignment else ""}>
     <input type="hidden" name="source" value="{e(source)}">
     <p class="cj-hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     <div class="cj-row">

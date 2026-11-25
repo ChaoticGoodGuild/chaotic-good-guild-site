@@ -114,11 +114,6 @@ def build(p):
     </div>
   </div></section>
 
-  <form name="alignment-stats" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="alignment-stats">
-    <input name="version"><input name="age"><input name="month"><input name="result"><input name="x"><input name="y"><input name="answers"><input name="bot-field">
-  </form>
-
   <section class="at-result" id="atResult" hidden>
     <figure class="at-portrait"><img id="atResImg" src="" alt="" width="600" height="800"></figure>
     <div class="at-res-body">

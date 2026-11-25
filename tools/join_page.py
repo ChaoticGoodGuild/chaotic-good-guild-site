@@ -47,8 +47,8 @@ a festival turning on the wheel, a card worth sitting with, and first word when 
 
 <h2>If you join the Guild</h2>
 <p>We keep your email address, and, only if you give them, the name you'd like us to call you and your alignment. We also note which page
-you joined from and that you said you're 18 or older. We use this only to send you letters from the Guild. Signups are stored by our web host,
-Netlify, and copied into the service we use to send letters. Every letter has an unsubscribe link at the bottom.</p>
+you joined from and that you said you're 18 or older. We use this only to send you letters from the Guild. Signups are stored in the Guild's own
+database at our web host, Cloudflare, and in Kit, the service we use to send letters. Every letter has an unsubscribe link at the bottom.</p>
 
 <h2>The alignment test and the tarot</h2>
 <p>Your answers are scored in your own browser. The test asks your age range first. If you're 18 or older, the Guild collects anonymous data

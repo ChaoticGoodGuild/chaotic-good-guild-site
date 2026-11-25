@@ -1,4 +1,4 @@
-/* Join the Guild: sends the signup form to Netlify Forms without leaving the page, and fills in the visitor's
+/* Join the Guild: sends the signup form to the Guild's own server (/api/signup, worker/index.js) without leaving the page, and fills in the visitor's
    alignment if they've taken the test on this device. Nothing is sent until they press the button.
    If the test last came out Evil, the form steps aside for a kinder note; if the visitor told the test they're
    under 18, it steps aside for a "we'll hold your place" note. Nobody under 18 can join. */
@@ -25,8 +25,8 @@
       if (!form.reportValidity()) return;
       btn.disabled = true; msg.textContent = "Sealing your letter…"; msg.className = "cj-msg";
       try {
-        const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                                     body: new URLSearchParams(new FormData(form)).toString() });
+        const r = await fetch("/api/signup", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+                                               body: new URLSearchParams(new FormData(form)).toString() });
         if (!r.ok) throw new Error(r.status);
         form.classList.add("done");
         form.innerHTML = '<p class="cj-done-h">Welcome to the Guild.</p><p class="cj-done">Reynard has your name. Watch for his first letter, and keep an eye on the night sky.</p>';
