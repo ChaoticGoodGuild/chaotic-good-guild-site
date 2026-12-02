@@ -15,7 +15,7 @@
   },
   // The Guild's database: signups and anonymous test answers. Paste the Database ID from the Cloudflare dashboard below.
   "d1_databases": [
-    { "binding": "DB", "database_name": "guild", "database_id": "PASTE-DATABASE-ID-HERE" }
+    { "binding": "DB", "database_name": "guild", "database_id": "cba07696-5705-4700-b308-8dca827d283a" }
   ],
   // KIT_API_KEY, KIT_FORM_ID and ADMIN_KEY are set as secrets in the Cloudflare dashboard, never here.
   "keep_vars": true,
